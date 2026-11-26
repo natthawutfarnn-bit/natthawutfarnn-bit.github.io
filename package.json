@@ -1,0 +1,11 @@
+{
+  "name": "natthawut-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Natthawut's complete graphic design portfolio",
+  "scripts": {
+    "start": "node scripts/dev-server.mjs",
+    "build": "python scripts/build-pages.py"
+  },
+  "engines": { "node": ">=20" }
+}
