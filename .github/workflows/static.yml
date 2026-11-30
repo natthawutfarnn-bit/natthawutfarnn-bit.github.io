@@ -109,6 +109,58 @@ jobs:
           }
           GALLERY_CSS
           sed -i 's|/editorial.css?v=11|/editorial.css?v=pinterest-1|g' _site/work/index.html
+      - name: Design animated archive masthead and category controls
+        shell: bash
+        run: |
+          cat >> _site/editorial.css <<'HEADER_CSS'
+          /* Work archive: editorial masthead and interactive controls */
+          body[data-page="work"] .page-intro.shell {
+           position:relative; isolation:isolate; overflow:hidden;
+           margin:20px clamp(16px,1.5vw,32px) 24px; padding:32px 34px 0;
+           border:1px solid #dcd9e5; border-radius:24px;
+           background:#eeebf5; color:#272330;
+          }
+          .work-kicker{display:flex;align-items:center;gap:12px;font-size:.875rem;letter-spacing:.16em;font-weight:600;margin-bottom:26px;}
+          .work-kicker::before{content:'';width:32px;height:2px;background:#6b50aa;}
+          .work-emblem{position:absolute;right:28px;top:20px;width:56px;height:56px;color:#7054ab;animation:work-orbit 22s linear infinite;}
+          body[data-page="work"] .page-intro-row{grid-template-columns:1.25fr 1fr;gap:38px;align-items:center;padding-bottom:28px;}
+          body[data-page="work"] .page-intro h1{font-size:clamp(38px,5.4vw,92px);font-weight:500;line-height:1.2;letter-spacing:-.05em;margin:0;}
+          body[data-page="work"] .intro-copy{font-size:1rem;line-height:1.9;max-width:520px;color:#61596e;margin:0;}
+          .work-ticker{overflow:hidden;border-top:1px solid #d5cede;padding:14px 0;margin-top:2px;}
+          .work-ticker-track{display:flex;width:max-content;animation:work-drift 32s linear infinite;}
+          .work-ticker-track>span{white-space:nowrap;padding-right:36px;font-size:.875rem;letter-spacing:.14em;color:#736582;}
+          .work-ticker:hover .work-ticker-track{animation-play-state:paused;}
+          body[data-page="work"] .work-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:0 0 22px;margin:0 0 16px;border-bottom:1px solid #ddd9e1;}
+          body[data-page="work"] #filters{display:flex;flex:1 1 800px;gap:8px;align-items:center;flex-wrap:wrap;}
+          body[data-page="work"] .filter-button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 15px;border:1px solid #ded9e5;border-radius:999px;background:transparent;color:#544d5c;font-size:1rem;line-height:1.4;letter-spacing:0;box-shadow:none;transition:background .22s,color .22s,transform .22s,border-color .22s;}
+          body[data-page="work"] .filter-button::before,body[data-page="work"] .filter-button::after{display:none;}
+          body[data-page="work"] .filter-count{display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;padding:0 6px;border-radius:50px;background:#e8e3ee;color:#62546e;font-size:.875rem;}
+          body[data-page="work"] .filter-button:hover{background:#eae4f2;border-color:#b8a9cb;transform:translateY(-3px);color:#332741;}
+          body[data-page="work"] .filter-button[aria-pressed="true"]{background:#49365f;border-color:#49365f;color:#fff;transform:none;}
+          body[data-page="work"] .filter-button[aria-pressed="true"] .filter-count{background:#ffffff24;color:#fff;}
+          body[data-page="work"] .filter-button:focus-visible{outline:3px solid #a28ac4;outline-offset:3px;}
+          body[data-page="work"] .work-search{position:relative;display:flex;flex-direction:column;gap:8px;flex:0 1 310px;width:310px;max-width:100%;margin:0;}
+          body[data-page="work"] .work-search>span{font-size:.875rem;color:#706777;padding-left:4px;}
+          body[data-page="work"] .work-search::after{content:'';position:absolute;width:17px;height:17px;left:18px;bottom:18px;pointer-events:none;background:currentColor;color:#786d82;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='7' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='m15 15 6 6' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;}
+          body[data-page="work"] #work-search{box-sizing:border-box;width:100%;height:54px;border-radius:999px;border:1px solid #d9d2e1;background:#fffdfc;padding:12px 38px 12px 46px;font:inherit;font-size:1rem;outline-offset:3px;transition:box-shadow .2s,border-color .2s;}
+          body[data-page="work"] #work-search:focus{border-color:#8666ae;outline:2px solid #d4c5e7;box-shadow:0 4px 18px #49365f12;}
+          body[data-page="work"] #filter-status{font-size:.875rem;color:#72677d;min-height:22px;margin:0 0 18px;padding-left:5px;}
+          @keyframes work-orbit{to{transform:rotate(360deg);}}
+          @keyframes work-drift{to{transform:translateX(-50%);}}
+          html.motion-off .work-emblem,html.motion-off .work-ticker-track{animation-play-state:paused;}
+          @media(max-width:980px){body[data-page="work"] .page-intro-row{grid-template-columns:1fr;gap:18px;}body[data-page="work"] .intro-copy{max-width:650px;}body[data-page="work"] .work-toolbar{align-items:stretch;}body[data-page="work"] #filters{flex-basis:100%;}body[data-page="work"] .work-search{flex:1 1 100%;width:100%;max-width:480px;} }
+          @media(max-width:600px){body[data-page="work"] .page-intro.shell{margin-top:12px;border-radius:18px;padding:24px 20px 0;} .work-kicker{font-size:.75rem;margin-bottom:22px;letter-spacing:.12em;} .work-emblem{width:40px;height:40px;right:18px;top:16px;}body[data-page="work"] .page-intro h1{font-size:clamp(32px,8.5vw,48px);}body[data-page="work"] .intro-copy{font-size:1rem;}body[data-page="work"] .filter-button{padding:9px 12px;font-size:.875rem;gap:7px;min-height:46px;}body[data-page="work"] #filters{gap:8px;} }
+          @media(prefers-reduced-motion:reduce){.work-emblem,.work-ticker-track{animation:none;}body[data-page="work"] .filter-button{transition:none;}}
+          HEADER_CSS
+          python3 - <<'HEADER_PY'
+          from pathlib import Path
+          p = Path('_site/work/index.html')
+          s = p.read_text()
+          s = s.replace('<section class="page-intro shell reveal">', '<section class="page-intro shell reveal">' + "<div class=\"work-kicker\">A COLLECTION OF IDEAS</div><svg class=\"work-emblem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M32 4v56M4 32h56M12 12l40 40M12 52l40-40\"/><circle cx=\"32\" cy=\"32\" r=\"13\"/></g></svg>", 1)
+          s = s.replace('</section>', "<div class=\"work-ticker\" aria-hidden=\"true\"><div class=\"work-ticker-track\"><span>VISUAL STORIES · COVERS & POSTERS · EDITORIAL DESIGN · CAMPAIGNS · IDEAS INTO IMAGES · </span><span>VISUAL STORIES · COVERS & POSTERS · EDITORIAL DESIGN · CAMPAIGNS · IDEAS INTO IMAGES · </span></div></div>" + '</section>', 1)
+          s = s.replace('/editorial.css?v=pinterest-1', '/editorial.css?v=work-header-2')
+          p.write_text(s)
+          HEADER_PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
