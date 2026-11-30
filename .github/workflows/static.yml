@@ -161,6 +161,96 @@ jobs:
           s = s.replace('/editorial.css?v=pinterest-1', '/editorial.css?v=work-header-2')
           p.write_text(s)
           HEADER_PY
+      - name: Support phone tablet and desktop layouts
+        shell: bash
+        run: |
+          cat >> _site/editorial.css <<'RESPONSIVE_CSS'
+          /* Responsive archive and shared media safety */
+          img,video,svg{max-width:100%;}
+          main,.header-inner,.page-intro-row,.work-toolbar,.case-layout,.footer-layout{min-width:0;}
+          body[data-page="work"] .page-intro.shell{box-sizing:border-box;}
+          body[data-page="work"] .page-intro-row>*{min-width:0;}
+          body[data-page="work"] .page-intro h1{overflow-wrap:anywhere;}
+          body[data-page="work"] .work-kicker{padding-right:62px;line-height:1.6;}
+          body[data-page="work"] .work-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);align-items:end;}
+          body[data-page="work"] #filters{min-width:0;width:100%;}
+          body[data-page="work"] .work-search{min-width:0;width:100%;max-width:none;}
+          body[data-page="work"] .filter-button{flex-shrink:0;}
+          body[data-page="work"] #work-grid{column-count:5;column-width:auto;}
+          body[data-page="work"] #work-grid .work-card{box-sizing:border-box;}
+          body[data-page="work"] #work-grid .work-meta h3{overflow-wrap:anywhere;}
+          body[data-page="work"] #work-search{font-size:16px;}
+          @media(min-width:1600px){body[data-page="work"] #work-grid{column-count:6;}}
+          @media(min-width:2000px){body[data-page="work"] #work-grid{column-count:7;}}
+          @media(min-width:2400px){body[data-page="work"] #work-grid{column-count:8;}}
+          @media(max-width:1199px){
+           body[data-page="work"] #work-grid{column-count:4;column-gap:16px;}
+           body[data-page="work"] .work-toolbar{grid-template-columns:1fr;gap:16px;}
+           body[data-page="work"] .work-search{grid-row:1;width:100%;}
+           body[data-page="work"] .page-intro-row{grid-template-columns:1fr;gap:20px;}
+           body[data-page="work"] .intro-copy{max-width:700px;}
+          }
+          @media(max-width:899px){
+           body[data-page="work"] #work-grid{column-count:3;column-gap:14px;}
+           body[data-page="work"] .page-intro.shell{padding:26px 24px 0;border-radius:20px;}
+           body[data-page="work"] .page-intro h1{font-size:clamp(36px,6.5vw,64px);}
+           body[data-page="work"] #filters{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:5px 3px 12px;scrollbar-width:thin;scrollbar-color:#c7b8d9 transparent;}
+           body[data-page="work"] .filter-button{white-space:nowrap;min-height:48px;font-size:1rem;}
+           .contact-option h2{overflow-wrap:anywhere;}
+          }
+          @media(max-width:639px){
+           body[data-page="work"] .page-intro.shell{margin:12px 12px 20px;padding:22px 18px 0;}
+           body[data-page="work"] .work-section.shell{padding-inline:12px;}
+           body[data-page="work"] .work-kicker{font-size:.75rem;letter-spacing:.1em;margin-bottom:20px;padding-right:40px;}
+           body[data-page="work"] .work-kicker::before{width:18px;flex-shrink:0;}
+           body[data-page="work"] .work-emblem{width:36px;height:36px;right:16px;top:18px;}
+           body[data-page="work"] .page-intro h1{font-size:clamp(30px,8vw,48px);line-height:1.3;letter-spacing:-.035em;}
+           body[data-page="work"] .intro-copy{font-size:1rem;line-height:1.85;}
+           body[data-page="work"] .page-intro-row{gap:16px;padding-bottom:22px;}
+           body[data-page="work"] .work-ticker{padding-block:12px;}
+           body[data-page="work"] .work-ticker-track>span{font-size:.75rem;letter-spacing:.08em;}
+           body[data-page="work"] .work-toolbar{gap:10px;padding-bottom:10px;}
+           body[data-page="work"] #work-search{height:50px;}
+           body[data-page="work"] .work-search::after{bottom:16px;}
+           body[data-page="work"] #work-grid{column-count:2;column-gap:12px;}
+           body[data-page="work"] #work-grid>.work-card{margin-bottom:18px;}
+           body[data-page="work"] #work-grid .work-meta{padding:8px 2px 0;}
+           body[data-page="work"] #work-grid .work-meta h3{font-size:1rem;line-height:1.5;}
+           .header-inner{gap:8px;}
+           .header-actions{gap:6px;}
+           .header-contact{display:none;}
+           .menu-toggle,.motion-button{min-width:40px;min-height:44px;}
+           .language-switch button{min-height:44px;}
+           .case-image,.project-gallery-image{max-width:100%;box-sizing:border-box;}
+           .case-image img,.project-gallery-image img{max-width:100%;height:auto;}
+           video{width:100%;height:auto;}
+          }
+          @media(max-width:359px){
+           body[data-page="work"] #work-grid{column-count:1;}
+           .brand{font-size:1rem;gap:6px;}
+           .brand-mark{width:26px;height:26px;flex-shrink:0;}
+           .header-inner{gap:4px;}
+           .header-actions{gap:2px;}
+           .menu-toggle,.motion-button{min-width:34px;}
+          }
+          @media(hover:none),(pointer:coarse){
+           body[data-page="work"] .filter-button:hover{transform:none;}
+           body[data-page="work"] #work-grid .project-link:hover .work-image img{filter:none;}
+          }
+          @supports(padding:max(0px)){
+           @media(max-width:639px){
+            body[data-page="work"] .work-section.shell{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));}
+           }
+          }
+          RESPONSIVE_CSS
+          python3 - <<'RESPONSIVE_PY'
+          from pathlib import Path
+          for p in Path("_site").rglob("*.html"):
+              s = p.read_text()
+              import re
+              s = re.sub(r"/editorial\.css\?v=[^\"\s>]+", "/editorial.css?v=responsive-3", s)
+              p.write_text(s)
+          RESPONSIVE_PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
