@@ -263,7 +263,7 @@ jobs:
           .home-work-gallery h2{margin:0 0 12px;font-size:clamp(30px,3.4vw,54px);line-height:1.15;letter-spacing:-.035em;scroll-margin-top:110px;}
           .home-work-gallery .body-copy{margin:0;font-size:clamp(16px,1.25vw,19px);line-height:1.65;color:#514b5c;}
           .home-work-gallery .section-heading>.text-link{display:inline-flex;align-items:center;justify-content:center;gap:14px;flex-shrink:0;min-height:50px;padding:12px 20px;border:1px solid #49365f;border-radius:999px;background:#49365f;color:#fff;text-decoration:none;transition:background .2s,transform .2s;}
-          .home-work-gallery .section-heading>.text-link::after{content:"↗";font-size:23px;}
+          .home-work-gallery .section-heading>.text-link::after{content:"";display:block;width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;flex-shrink:0;}
           .home-work-gallery .section-heading>.text-link:hover{background:#7054ab;transform:translateY(-3px);}
           .home-work-gallery .featured-grid{display:block;column-count:5;column-gap:20px;}
           .home-work-gallery .work-card{display:inline-block;vertical-align:top;break-inside:avoid;width:100%;margin:0 0 22px;content-visibility:visible;contain:none;}
