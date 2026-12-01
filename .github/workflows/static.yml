@@ -251,6 +251,52 @@ jobs:
               s = re.sub(r"/editorial\.css\?v=[^\"\s>]+", "/editorial.css?v=responsive-3", s)
               p.write_text(s)
           RESPONSIVE_PY
+      - name: Match home selected work to the portfolio gallery
+        shell: bash
+        run: |
+          cat >> _site/editorial.css <<'HOME_CSS'
+          /* Home preview shares the work archive's image-first visual language. */
+          body[data-page="home"] .home-work-gallery.shell{width:100%;max-width:none;padding:64px clamp(16px,2.4vw,40px);box-sizing:border-box;}
+          .home-work-gallery .section-heading{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;margin-bottom:28px;padding:30px 32px;background:#eeebf5;border:1px solid #dcd9e5;border-radius:24px;}
+          .home-work-gallery .section-heading>div{min-width:0;max-width:760px;}
+          .home-work-gallery .section-heading>div::before{content:"SELECTED WORK / VISUAL STORIES";display:block;margin-bottom:12px;color:#7054ab;font-size:11px;font-weight:600;letter-spacing:.16em;}
+          .home-work-gallery h2{margin:0 0 12px;font-size:clamp(30px,3.4vw,54px);line-height:1.15;letter-spacing:-.035em;scroll-margin-top:110px;}
+          .home-work-gallery .body-copy{margin:0;font-size:clamp(16px,1.25vw,19px);line-height:1.65;color:#514b5c;}
+          .home-work-gallery .section-heading>.text-link{display:inline-flex;align-items:center;justify-content:center;gap:14px;flex-shrink:0;min-height:50px;padding:12px 20px;border:1px solid #49365f;border-radius:999px;background:#49365f;color:#fff;text-decoration:none;transition:background .2s,transform .2s;}
+          .home-work-gallery .section-heading>.text-link::after{content:"↗";font-size:23px;}
+          .home-work-gallery .section-heading>.text-link:hover{background:#7054ab;transform:translateY(-3px);}
+          .home-work-gallery .featured-grid{display:block;column-count:5;column-gap:20px;}
+          .home-work-gallery .work-card{display:inline-block;vertical-align:top;break-inside:avoid;width:100%;margin:0 0 22px;content-visibility:visible;contain:none;}
+          .home-work-gallery .work-card[hidden]{display:none!important;}
+          .home-work-gallery .project-link{display:block;}
+          .home-work-gallery .work-image{display:block;position:relative;width:100%;height:auto!important;min-height:0;aspect-ratio:auto;padding:0!important;overflow:hidden;background:transparent!important;border-radius:14px;}
+          .home-work-gallery .work-image img{display:block;width:100%!important;max-width:100%;height:auto!important;max-height:none;object-fit:contain;transform:none!important;filter:none;box-shadow:none;border-radius:inherit;transition:filter .25s;}
+          .home-work-gallery .project-link:hover .work-image img{filter:brightness(.94);}
+          .home-work-gallery .work-meta{display:block;margin-top:10px;}
+          .home-work-gallery .work-meta h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:1rem;line-height:1.5;font-weight:500;letter-spacing:-.015em;}
+          .home-work-gallery .work-meta>span,.home-work-gallery .work-subtitle,.home-work-gallery .work-category{display:none;}
+          .home-work-gallery .project-link:focus-visible{outline:3px solid #7054ab;outline-offset:5px;border-radius:14px;}
+          @media(min-width:1600px){.home-work-gallery .featured-grid{column-count:6;}}
+          @media(min-width:2000px){.home-work-gallery .featured-grid{column-count:7;}}
+          @media(min-width:2400px){.home-work-gallery .featured-grid{column-count:8;}}
+          @media(max-width:1199px){.home-work-gallery .featured-grid{column-count:4;}.home-work-gallery .section-heading{align-items:flex-start;}.home-work-gallery .section-heading>div{max-width:65%;}}
+          @media(max-width:899px){.home-work-gallery .featured-grid{column-count:3;column-gap:16px;}.home-work-gallery .section-heading{flex-direction:column;gap:20px;padding:24px;}.home-work-gallery .section-heading>div{max-width:none;}}
+          @media(max-width:639px){body[data-page="home"] .home-work-gallery.shell{padding:40px max(12px,env(safe-area-inset-left)) 40px max(12px,env(safe-area-inset-right));}.home-work-gallery .featured-grid{column-count:2;column-gap:12px;}.home-work-gallery .section-heading{padding:22px 18px;border-radius:18px;margin-bottom:20px;}.home-work-gallery .section-heading>div::before{font-size:10px;letter-spacing:.1em;}.home-work-gallery .section-heading>.text-link{width:100%;box-sizing:border-box;}.home-work-gallery .work-image{border-radius:10px;}.home-work-gallery .work-card{margin-bottom:18px;}.home-work-gallery .work-meta h3{font-size:14px;}}
+          @media(max-width:359px){.home-work-gallery .featured-grid{column-count:1;}}
+          @media(prefers-reduced-motion:reduce){.home-work-gallery .section-heading>.text-link,.home-work-gallery .work-image img{transition:none;}.home-work-gallery .section-heading>.text-link:hover{transform:none;}}
+          html.motion-off .home-work-gallery .section-heading>.text-link,html.motion-off .home-work-gallery .work-image img{transition:none;}
+          @media(hover:none),(pointer:coarse){.home-work-gallery .section-heading>.text-link:hover{transform:none;}.home-work-gallery .project-link:hover .work-image img{filter:none;}}
+          HOME_CSS
+          python3 - <<'HOME_PY'
+          from pathlib import Path
+          p = Path("_site/index.html")
+          s = p.read_text()
+          needle = '<div class="shell featured-section">'
+          assert needle in s, "Home featured section missing"
+          s = s.replace(needle, '<div class="shell featured-section home-work-gallery">', 1)
+          s = s.replace('/editorial.css?v=responsive-3', '/editorial.css?v=home-gallery-4')
+          p.write_text(s)
+          HOME_PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
