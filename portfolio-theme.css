@@ -105,24 +105,81 @@ body[data-page] .header-inner.shell {
   width: min(1320px, calc(100% - 2 * clamp(16px, 4.2vw, 68px)));
 }
 
-body[data-page] .brand {
-  font-weight: 810;
-  letter-spacing: -.06em;
+body[data-page] .farnform-brand {
+  gap: 8px;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 820;
+  letter-spacing: .035em;
 }
 
-body[data-page] .brand-mark {
-  display: grid;
-  height: 34px;
+.farnform-mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  transition: transform .25s var(--ease);
+}
+
+.farnform-brand:hover .farnform-mark { transform: rotate(-6deg); }
+
+.farnform-sound {
   width: 34px;
-  flex-shrink: 0;
-  border-radius: 8px;
-  border-color: var(--violet-line);
-  background: var(--violet);
-  color: var(--white);
-  font-weight: 860;
+  min-height: 44px;
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  background: none;
+  color: var(--text);
 }
 
-body[data-page] .brand:hover .brand-mark { background: var(--violet-hover); }
+.farnform-sound:hover { color: var(--accent); }
+.farnform-sound-icon { position: relative; display: block; width: 17px; height: 16px; }
+
+.farnform-sound-icon::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 10px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 34%, 38% 34%, 100% 0, 100% 100%, 38% 66%, 0 66%);
+}
+
+.farnform-sound-icon::after {
+  content: "";
+  position: absolute;
+  inset: 2px 1px 2px auto;
+  width: 6px;
+  border-right: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.farnform-sound[aria-pressed="false"] { color: var(--subtle); }
+
+.farnform-sound[aria-pressed="false"] .farnform-sound-icon::after {
+  top: 8px;
+  right: -1px;
+  bottom: auto;
+  width: 10px;
+  height: 1.5px;
+  border: 0;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(-48deg);
+}
+
+@media (max-width: 450px) {
+  body[data-page] .farnform-brand { gap: 5px; font-size: .94rem; }
+  .farnform-mark { width: 32px; height: 32px; }
+  body[data-page] .header-actions { gap: 3px; }
+  body[data-page] :is(.motion-button, .menu-toggle, .farnform-sound) {
+    width: 32px;
+    min-width: 32px;
+    min-height: 44px;
+    padding-inline: 6px;
+  }
+}
 
 body[data-page] .main-nav {
   background: transparent;
@@ -288,76 +345,57 @@ body[data-page] .graphite-headline:lang(th) {
 .graphite-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 body[data-page] .graphite-hero-actions .button { padding-inline: clamp(16px, 2vw, 28px); }
 
-.graphite-showcase {
-  min-width: 0;
-  border: 1px solid #77685f;
-  background: linear-gradient(160deg, #403731, #241e1b);
-  padding: clamp(10px, 1.15vw, 17px);
-  box-shadow: 0 24px 96px #08060b70;
-}
-
-.graphite-showcase-stage {
+.farnform-portrait {
+  --portrait-x: 0px;
+  --portrait-y: 0px;
   position: relative;
-  aspect-ratio: 1.14;
   isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 58% 45%, #594a40, transparent 68%),
-    linear-gradient(154deg, #39302a, #28201c);
-  border: 1px solid #695a50;
+  display: grid;
+  justify-self: end;
+  margin: 0;
+  width: min(100%, 30rem);
+  perspective: 1000px;
 }
 
-.graphite-showcase-stage::before {
-  content: "";
+.farnform-portrait-aura {
   position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(132deg, transparent 0 74px, #dfc8ba22 74px 75px);
+  inset: 12% -6% 2%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 52% 48%, #8e5ec34f 0, #4a306c44 37%, transparent 70%);
   pointer-events: none;
+  transform: translate3d(calc(var(--portrait-x) * -.44), calc(var(--portrait-y) * -.44), 0);
+  transition: transform .5s var(--ease);
 }
 
-.graphite-poster {
-  position: absolute;
-  z-index: 1;
-  box-shadow: 0 14px 32px #08060c95;
-  transition: translate .32s var(--ease), rotate .32s var(--ease);
+.farnform-portrait-depth {
+  position: relative;
+  transform: translate3d(var(--portrait-x), var(--portrait-y), 0)
+    rotateX(var(--portrait-pitch, 0deg)) rotateY(var(--portrait-yaw, 0deg));
+  transition: transform .45s var(--ease);
 }
 
-.graphite-poster img { width: 100%; height: auto; }
-
-.graphite-poster-back {
-  width: 44%;
-  top: 15%;
-  left: 9%;
-  rotate: -9deg;
+.farnform-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 26px 24px #140e1880);
+  animation: portrait-float 7.5s ease-in-out infinite;
 }
 
-.graphite-poster-front {
-  width: 47.5%;
-  top: 8%;
-  right: 12%;
-  rotate: 8deg;
+@keyframes portrait-float {
+  0%, 100% { transform: translateY(3px); }
+  50% { transform: translateY(-6px); }
 }
 
-.graphite-poster:focus-visible { z-index: 2; }
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  html:not(.motion-off) .graphite-poster:hover { translate: 0 -6px; rotate: 0deg; }
+html.motion-off .farnform-portrait img { animation: none; }
+html.motion-off :is(.farnform-portrait-depth, .farnform-portrait-aura, .farnform-brand .farnform-mark) {
+  transform: none;
+  transition: none;
 }
 
-.graphite-showcase figcaption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  padding: 12px 2px 1px;
-  color: var(--muted);
-  font-size: .875rem;
-  font-weight: 640;
+@media (min-width: 1100px) and (min-height: 950px) {
+  .farnform-portrait { width: min(100%, 33rem); }
 }
-
-.graphite-showcase figcaption span[data-i18n]:lang(th) { font-size: 1.12rem; }
-.graphite-showcase figcaption span:last-child { color: var(--subtle); }
 
 .graphite-marquee {
   background: var(--violet);
@@ -477,7 +515,7 @@ body[data-page] .home-work-gallery .work-meta h3 {
   body[data-page] .graphite-headline { font-size: clamp(1.95rem, 10.15vw, 4.5rem); }
   body[data-page] .graphite-headline:lang(th) { font-size: clamp(4rem, 11vw, 6.2rem); }
   .graphite-hero-description, .graphite-hero-actions { margin-top: 19px; }
-  .graphite-showcase { width: min(100%, 480px); }
+  .farnform-portrait { justify-self: center; width: min(100%, 25rem); }
   body[data-page="home"] .home-work-gallery .section-heading { align-items: flex-start; gap: 18px; }
   body[data-page="home"] .home-work-gallery .featured-grid { column-count: 2; column-gap: 12px; }
   .graphite-services-layout { grid-template-columns: minmax(0, 1fr); }
@@ -652,6 +690,10 @@ body[data-page="home"] .home-work-gallery .project-link:focus-visible { outline-
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .graphite-poster { transition: none; }
+  .farnform-portrait img { animation: none; }
+  :is(.farnform-portrait-depth, .farnform-portrait-aura, .farnform-brand .farnform-mark) {
+    transform: none;
+    transition: none;
+  }
   .graphite-marquee-track { animation: none; }
 }

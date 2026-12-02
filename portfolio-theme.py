@@ -8,6 +8,10 @@ import sys
 
 
 THEME_CSS = Path(__file__).with_suffix(".css")
+PAGE_MOTION = THEME_CSS.with_name("page-motion.js")
+PORTRAIT = THEME_CSS.with_name("farnform-portrait.webp")
+BRAND_MARK = THEME_CSS.with_name("farnform-mark.png")
+BRAND_NAME = "FARNFORM"
 CLIENT_COPY_PREFIX = "export const clientCopy = "
 COPY = {
     "graphiteHeroLabel": ("นักออกแบบกราฟิก", "Graphic Designer"),
@@ -23,10 +27,14 @@ COPY = {
     "graphiteSeeService": ("ดูรายละเอียดบริการ", "View service details"),
 }
 
-PORTFOLIO_ROUTES = {
-    "unlocking-your-via": "unlocking-your-via-new-small.webp",
-    "hr-coaching": "hr-coaching-small.webp",
-}
+HEADER_BRAND = re.compile(r'<a class="brand"[^>]*>.*?</a>', re.S)
+MOTION_BUTTON = re.compile(r'<button\b(?=[^>]*\bid="motion-toggle")[^>]*>.*?</button>', re.S)
+OLD_ICONS = re.compile(r'<link\b(?=[^>]*\brel="(?:shortcut icon|icon|apple-touch-icon)")[^>]*>\s*')
+SOUND_BUTTON = (
+    '<button type="button" class="farnform-sound" id="nav-sound-toggle" '
+    'aria-label="เสียงนำทาง" aria-pressed="true" hidden>'
+    '<span class="farnform-sound-icon" aria-hidden="true"></span></button>'
+)
 
 NAV = re.compile(r"(<nav\b[^>]*>)(.*?)(</nav>)", re.S)
 VIDEO_LINK = r'<a\b[^>]*\bhref="/videos/"[^>]*>.*?</a>'
@@ -61,7 +69,7 @@ def translate(copy, key, tag="span", attrs=""):
     return f'<{tag} data-i18n="{key}"{attrs}>{text}</{tag}>'
 
 
-def home_hero(copy):
+def home_hero(copy, revision):
     ticker_keys = ("cover", "editorial", "social", "slides")
     ticker = "".join(translate(copy, key) for key in ticker_keys)
     return f"""
@@ -69,7 +77,7 @@ def home_hero(copy):
   <div class="shell graphite-hero-layout">
     <div class="graphite-hero-copy">
       <p class="graphite-identity">
-        <span>Natthawut</span><span class="graphite-identity-divider" aria-hidden="true"></span>{translate(copy, "graphiteHeroLabel")}
+        <span>{BRAND_NAME}</span><span class="graphite-identity-divider" aria-hidden="true"></span>{translate(copy, "graphiteHeroLabel")}
       </p>
       <h1 id="home-title" class="graphite-headline">
         {translate(copy, "graphiteHeroLine1")}
@@ -82,16 +90,12 @@ def home_hero(copy):
         <a class="button button-outline" href="#selected-work" data-i18n="graphiteHeroWork">{escape(copy["graphiteHeroWork"]["th"])}</a>
       </div>
     </div>
-    <figure class="graphite-showcase">
-      <div class="graphite-showcase-stage">
-        <a href="/work/hr-coaching/" class="graphite-poster graphite-poster-back">
-          <img src="/assets/{PORTFOLIO_ROUTES["hr-coaching"]}" width="738" height="1040" alt="HR as Coach" decoding="async">
-        </a>
-        <a href="/work/unlocking-your-via/" class="graphite-poster graphite-poster-front">
-          <img src="/assets/{PORTFOLIO_ROUTES["unlocking-your-via"]}" width="714" height="1040" alt="Unlocking Your VIA Character Strengths" fetchpriority="high">
-        </a>
+    <figure class="farnform-portrait" data-hero-portrait>
+      <div class="farnform-portrait-aura" aria-hidden="true"></div>
+      <div class="farnform-portrait-depth">
+        <img src="/assets/{PORTRAIT.name}?v={revision}" width="1122" height="1402"
+             alt="ฟานกับแท็บเล็ตวาดภาพและอุปกรณ์ทำงานสร้างสรรค์" fetchpriority="high" decoding="async">
       </div>
-      <figcaption>{translate(copy, "graphiteSelectedWork")}<span>VIA / HR AS COACH</span></figcaption>
     </figure>
   </div>
 </section>
@@ -164,8 +168,8 @@ def split_footer(html):
     return replace_once(FOOTER, contact_band + start, html, "portfolio footer")
 
 
-def redesign_home(html, copy):
-    html = replace_once(HERO, home_hero(copy), html, "home masthead")
+def redesign_home(html, copy, revision):
+    html = replace_once(HERO, home_hero(copy, revision), html, "home masthead")
     collection = HOME_COLLECTION.search(html)
     process = HOME_PROCESS.search(html)
     if not collection or not process:
@@ -181,13 +185,40 @@ def redesign_home(html, copy):
     return HOME_VIDEO.sub("", html, count=1)
 
 
+def apply_brand(html, revision):
+    mark = f"/assets/{BRAND_MARK.name}?v={revision}"
+    header = (
+        f'<a class="brand farnform-brand" href="/" aria-label="{BRAND_NAME}">'
+        f'<img class="farnform-mark" src="{mark}" width="38" height="38" alt="">'
+        f'<span class="farnform-wordmark">{BRAND_NAME}</span></a>'
+    )
+    html = replace_once(HEADER_BRAND, header, html, "header brand")
+    html = html.replace("Natthawut • Graphic Designer", f"{BRAND_NAME} | Graphic Design")
+    html = re.sub(
+        r'aria-label="Natthawut home">\s*Natthawut<span>\.</span>',
+        f'aria-label="{BRAND_NAME}">{BRAND_NAME}',
+        html,
+    )
+    icons = (
+        f'<link rel="icon" type="image/png" sizes="192x192" href="{mark}">'
+        f'<link rel="apple-touch-icon" href="{mark}">'
+        f'<meta property="og:site_name" content="{BRAND_NAME}">'
+    )
+    html = OLD_ICONS.sub("", html)
+    html = html.replace("</head>", icons + "</head>", 1)
+    html = MOTION_BUTTON.sub(lambda match: match[0] + SOUND_BUTTON, html, count=1)
+    return html
+
+
 def apply_theme(site):
-    stylesheet = THEME_CSS.read_bytes()
-    revision = sha256(stylesheet + Path(__file__).read_bytes()).hexdigest()[:12]
-    for project, asset in PORTFOLIO_ROUTES.items():
-        for required_file in (site / "work" / project / "index.html", site / "assets" / asset):
-            if not required_file.is_file():
-                raise FileNotFoundError(required_file)
+    sources = {
+        THEME_CSS: site / THEME_CSS.name,
+        PAGE_MOTION: site / PAGE_MOTION.name,
+        PORTRAIT: site / "assets" / PORTRAIT.name,
+        BRAND_MARK: site / "assets" / BRAND_MARK.name,
+    }
+    files = {target: source.read_bytes() for source, target in sources.items()}
+    revision = sha256(Path(__file__).read_bytes() + b"".join(files.values())).hexdigest()[:12]
 
     client_copy = site / "client-copy.js"
     data = client_copy.read_text(encoding="utf-8")
@@ -206,13 +237,15 @@ def apply_theme(site):
             continue
         relative = page.relative_to(site).as_posix()
         html = NAV.sub(remove_video_menu, html)
+        html = apply_brand(html, revision)
         html = re.sub(r'<meta name="theme-color" content="[^"]+">', '<meta name="theme-color" content="#1e1a18">', html)
         html = re.sub(r'<link rel="preload" href="/assets/fonts/sarabun-[^>]+>\s*', "", html)
         html = html.replace("/app.js?v=11", f"/app.js?v={revision}")
+        html = html.replace("/page-motion.js?v=11", f"/page-motion.js?v={revision}")
         html = html.replace("</head>", f'<link rel="stylesheet" href="/portfolio-theme.css?v={revision}"></head>', 1)
 
         if relative == "index.html":
-            html = redesign_home(html, copy)
+            html = redesign_home(html, copy, revision)
         elif relative in PAGE_INTROS:
             if relative in localized_titles:
                 original, key = localized_titles[relative]
@@ -257,7 +290,8 @@ def apply_theme(site):
     if not pages:
         raise ValueError(f"No portfolio pages found in {site}")
 
-    (site / "portfolio-theme.css").write_bytes(stylesheet)
+    for target, content in files.items():
+        target.write_bytes(content)
     client_copy.write_text(CLIENT_COPY_PREFIX + json.dumps(copy, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
     app = site / "app.js"
     app.write_text(app.read_text(encoding="utf-8").replace("/client-copy.js?v=11", f"/client-copy.js?v={revision}"), encoding="utf-8")
