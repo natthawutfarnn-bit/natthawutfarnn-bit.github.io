@@ -232,17 +232,196 @@ body[data-page] :is(.skip-link, .toast) { background: var(--violet); color: var(
   .main-nav .nav-link[href="/contact/"] { display: none; }
 }
 
-@media (max-width: 980px) {
-  body[data-page] .main-nav {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    flex-direction: column;
-    align-items: stretch;
-    padding: 8px;
+/* Compact website navigation */
+.farnform-menu-backdrop { display: none; }
+
+@media (max-width: 980px), (max-width: 1440px) and (pointer: coarse) {
+  body[data-page] {
+    --menu-gutter: clamp(16px, 4.2vw, 68px);
+    --menu-duration: .24s;
+    --menu-accent: #d8baf6;
   }
 
-  body[data-page] .main-nav .nav-link { justify-content: flex-start; padding-inline: 16px; }
-  body[data-page] .main-nav .nav-marker { display: none; }
+  html.motion-off body[data-page] { --menu-duration: 0s; }
+
+  body[data-page] .header-inner.shell {
+    display: flex;
+    min-height: 64px;
+    height: auto;
+    gap: 8px;
+  }
+
+  body[data-page] .header-contact { display: none; }
+
+  body[data-page] .farnform-menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 44px;
+    min-height: 44px;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  body[data-page] .farnform-menu-button[aria-expanded="true"] {
+    background: var(--violet);
+    border-color: var(--violet-line);
+    color: var(--white);
+  }
+
+  .farnform-menu-label {
+    font-size: .875rem;
+    font-weight: 670;
+    line-height: 1;
+  }
+
+  .farnform-menu-label:lang(th) { font-size: 1.2rem; }
+
+  .farnform-menu-glyph {
+    width: 17px;
+    height: 16px;
+    position: relative;
+    display: block;
+  }
+
+  .farnform-menu-glyph::before,
+  .farnform-menu-glyph::after {
+    content: "";
+    position: absolute;
+    inset: 7px 0 auto;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform var(--menu-duration) var(--ease);
+  }
+
+  .farnform-menu-glyph::before { transform: translateY(-3px); }
+  .farnform-menu-glyph::after { transform: translateY(3px); }
+  .farnform-menu-button[aria-expanded="true"] .farnform-menu-glyph::before { transform: rotate(45deg); }
+  .farnform-menu-button[aria-expanded="true"] .farnform-menu-glyph::after { transform: rotate(-45deg); }
+
+  body[data-page] .site-header .main-nav {
+    position: absolute;
+    inset-block-start: calc(100% + 10px);
+    inset-inline-start: auto;
+    inset-inline-end: max(var(--menu-gutter), env(safe-area-inset-right, 0px));
+    inline-size: min(31rem, calc(100% - max(var(--menu-gutter), env(safe-area-inset-left, 0px)) - max(var(--menu-gutter), env(safe-area-inset-right, 0px))));
+    max-block-size: calc(100vh - 94px - env(safe-area-inset-bottom, 0px));
+    max-block-size: calc(100dvh - 94px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 3px;
+    margin: 0;
+    padding: 10px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    border: 1px solid #5d4b54;
+    border-top-color: #83639d;
+    border-radius: 20px;
+    background: radial-gradient(ellipse at 100% 0, #372942, transparent 70%), #25201e;
+    color-scheme: dark;
+    box-shadow: 0 20px 46px #08060880;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-9px) scale(.985);
+    transform-origin: top right;
+    transition: opacity var(--menu-duration), transform var(--menu-duration) var(--ease),
+                visibility 0s var(--menu-duration);
+  }
+
+  body[data-page] .site-header.nav-open .main-nav {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  body[data-page] .site-header .main-nav .nav-link {
+    display: flex;
+    justify-content: flex-start;
+    min-height: 60px;
+    padding: 11px 22px;
+    border: 1px solid transparent;
+    border-bottom-color: #f5f3ef18;
+    border-radius: 9px;
+    color: #f5f3ef;
+    font-size: clamp(1.15rem, 5vw, 1.6rem);
+    font-weight: 650;
+    line-height: 1.15;
+  }
+
+  body[data-page] .site-header .main-nav .nav-link:lang(th) {
+    font-size: clamp(2.05rem, 7.5vw, 2.65rem);
+    line-height: 1;
+  }
+
+  body[data-page] .site-header .main-nav .nav-link:hover { background: #f5f3ef0c; }
+
+  body[data-page] .site-header .main-nav .nav-link.is-active {
+    background: #4a306c;
+    border-color: #785699;
+    color: var(--white);
+  }
+
+  body[data-page] .site-header .main-nav .nav-link:focus-visible {
+    outline: 2px solid var(--menu-accent);
+    outline-offset: -4px;
+  }
+
+  body[data-page] .site-header .main-nav .nav-marker {
+    display: block;
+    width: 3px;
+    height: 18px;
+    inset-inline-start: 9px;
+    inset-block: 50% auto;
+    transform: translateY(-50%);
+    background: var(--menu-accent);
+  }
+
+  .farnform-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: #130f11a8;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--menu-duration), visibility 0s var(--menu-duration);
+  }
+
+  #header.nav-open + .farnform-menu-backdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+}
+
+@media (max-width: 450px) {
+  body[data-page] .farnform-menu-button { padding-inline: 0; width: 44px; }
+  .farnform-menu-label { display: none; }
+}
+
+@media (max-width: 359px) {
+  body[data-page] .farnform-brand { font-size: .85rem; }
+  .farnform-mark { width: 28px; height: 28px; }
+  body[data-page] .header-inner.shell { gap: 4px; }
+  body[data-page] .header-actions { gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page] { --menu-duration: 0s; }
 }
 
 /* Opening areas across the portfolio */

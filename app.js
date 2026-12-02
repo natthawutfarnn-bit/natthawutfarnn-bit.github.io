@@ -80,21 +80,31 @@ if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',onRedu
 $$('[data-lang]').forEach(button=>button.addEventListener('click',()=>{if(language===button.dataset.lang)return;language=button.dataset.lang;savePref('natthawut-language',language);translate();}));
 const header = $('#header');
 const menuToggle = $('#menu-toggle');
-const compactNavigation = matchMedia('(max-width:980px)');
+const mainNavigation = $('#main-nav');
+const compactNavigation = matchMedia('(max-width: 980px), (max-width: 1440px) and (pointer: coarse)');
 
 function setMenu(open) {
-  header.classList.toggle('nav-open', open);
-  menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', t(open ? 'closeMenu' : 'openMenu'));
+  const compact = compactNavigation.matches;
+  const expanded = compact && open;
+  header.classList.toggle('nav-open', expanded);
+  mainNavigation.inert = compact && !expanded;
+  menuToggle.setAttribute('aria-expanded', String(expanded));
+  menuToggle.setAttribute('aria-label', t(expanded ? 'closeMenu' : 'openMenu'));
 }
 
-menuToggle.addEventListener('click', () => {
-  setMenu(!header.classList.contains('nav-open'));
+menuToggle.addEventListener('click', event => {
+  const opening = !header.classList.contains('nav-open');
+  setMenu(opening);
+  if (opening && compactNavigation.matches && event.detail === 0) {
+    mainNavigation.querySelector('a')?.focus({ preventScroll: true });
+  }
 });
 
-document.addEventListener('click', event => {
+function closeMenuFromOutside(event) {
   if (!header.contains(event.target) && header.classList.contains('nav-open')) setMenu(false);
-});
+}
+document.addEventListener('click', closeMenuFromOutside);
+document.addEventListener('focusin', closeMenuFromOutside);
 
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && header.classList.contains('nav-open')) {
@@ -107,7 +117,8 @@ function resetMenu() { setMenu(false); }
 if (compactNavigation.addEventListener) compactNavigation.addEventListener('change', resetMenu);
 else compactNavigation.addListener?.(resetMenu);
 addEventListener('pageshow', resetMenu);
-$$('.main-nav a').forEach(link => link.addEventListener('click', resetMenu));
+mainNavigation.querySelectorAll('a').forEach(link => link.addEventListener('click', resetMenu));
+resetMenu();
 function toast(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').classList.add('visible');toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),4200);}
 $('#copy-line')?.addEventListener('click',async()=>{
   try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText('farnfia1122');else{const input=document.createElement('textarea');input.value='farnfia1122';input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();const success=document.execCommand('copy');input.remove();if(!success)throw new Error('Copy unavailable');}toast(t('copied'));}catch{toast(t('copyFailed'));}

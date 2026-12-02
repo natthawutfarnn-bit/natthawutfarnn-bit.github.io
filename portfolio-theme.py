@@ -8,12 +8,14 @@ import sys
 
 
 THEME_CSS = Path(__file__).with_suffix(".css")
+APP_JS = THEME_CSS.with_name("app.js")
 PAGE_MOTION = THEME_CSS.with_name("page-motion.js")
 PORTRAIT = THEME_CSS.with_name("farnform-portrait.webp")
 BRAND_MARK = THEME_CSS.with_name("farnform-mark.png")
 BRAND_NAME = "FARNFORM"
 CLIENT_COPY_PREFIX = "export const clientCopy = "
 COPY = {
+    "farnformMenuLabel": ("เมนู", "Menu"),
     "graphiteHeroLabel": ("นักออกแบบกราฟิก", "Graphic Designer"),
     "graphiteHeroLine1": ("งานดีไซน์", "DESIGN"),
     "graphiteHeroLine2": ("ที่ทำให้คน", "WORTH"),
@@ -29,6 +31,15 @@ COPY = {
 
 HEADER_BRAND = re.compile(r'<a class="brand"[^>]*>.*?</a>', re.S)
 MOTION_BUTTON = re.compile(r'<button\b(?=[^>]*\bid="motion-toggle")[^>]*>.*?</button>', re.S)
+MENU_TOGGLE = re.compile(r'<button\b(?=[^>]*\bid="menu-toggle")[^>]*>.*?</button>', re.S)
+HEADER_END = re.compile(r'</header>(?=\s*<main\b)')
+MENU_BUTTON = (
+    '<button type="button" class="menu-toggle farnform-menu-button" id="menu-toggle" '
+    'aria-controls="main-nav" aria-expanded="false" aria-label="เปิดเมนู">'
+    '<b class="farnform-menu-label" data-i18n="farnformMenuLabel">เมนู</b>'
+    '<i class="farnform-menu-glyph" aria-hidden="true"></i></button>'
+)
+MENU_BACKDROP = '<div class="farnform-menu-backdrop" aria-hidden="true"></div>'
 OLD_ICONS = re.compile(r'<link\b(?=[^>]*\brel="(?:shortcut icon|icon|apple-touch-icon)")[^>]*>\s*')
 SOUND_BUTTON = (
     '<button type="button" class="farnform-sound" id="nav-sound-toggle" '
@@ -210,9 +221,15 @@ def apply_brand(html, revision):
     return html
 
 
+def apply_compact_menu(html):
+    html = replace_once(MENU_TOGGLE, MENU_BUTTON, html, "compact menu button")
+    return replace_once(HEADER_END, "</header>" + MENU_BACKDROP, html, "site header end")
+
+
 def apply_theme(site):
     sources = {
         THEME_CSS: site / THEME_CSS.name,
+        APP_JS: site / APP_JS.name,
         PAGE_MOTION: site / PAGE_MOTION.name,
         PORTRAIT: site / "assets" / PORTRAIT.name,
         BRAND_MARK: site / "assets" / BRAND_MARK.name,
@@ -238,6 +255,7 @@ def apply_theme(site):
         relative = page.relative_to(site).as_posix()
         html = NAV.sub(remove_video_menu, html)
         html = apply_brand(html, revision)
+        html = apply_compact_menu(html)
         html = re.sub(r'<meta name="theme-color" content="[^"]+">', '<meta name="theme-color" content="#1e1a18">', html)
         html = re.sub(r'<link rel="preload" href="/assets/fonts/sarabun-[^>]+>\s*', "", html)
         html = html.replace("/app.js?v=11", f"/app.js?v={revision}")
