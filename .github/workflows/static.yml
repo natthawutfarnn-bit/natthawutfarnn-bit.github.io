@@ -317,6 +317,8 @@ jobs:
               p.write_text(s)
           assert 'home-masthead' in Path('_site/index.html').read_text()
           RESTORE_PY
+      - name: Apply graphite portfolio design
+        run: python3 portfolio-theme.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
