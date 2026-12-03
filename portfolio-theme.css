@@ -494,7 +494,7 @@ body[data-page] .graphite-headline:lang(th) {
   width: fit-content;
   isolation: isolate;
   margin-top: .09em;
-  padding: .075em .15em .075em .065em;
+  padding: .08em .22em;
   color: var(--white);
 }
 
@@ -503,9 +503,10 @@ body[data-page] .graphite-headline:lang(th) {
   position: absolute;
   inset: 0;
   z-index: -1;
-  transform: skewX(-7deg);
+  transform: skewX(-3deg);
   background: var(--violet);
   border-bottom: 1px solid #7f5da2;
+  border-radius: 12px;
 }
 
 .graphite-hero-description {
