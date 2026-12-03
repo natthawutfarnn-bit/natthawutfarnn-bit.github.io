@@ -19,7 +19,7 @@ COPY = {
     "graphiteHeroLabel": ("นักออกแบบกราฟิก", "Graphic Designer"),
     "graphiteHeroLine1": ("งานดีไซน์", "DESIGN"),
     "graphiteHeroLine2": ("ที่ทำให้คน", "WORTH"),
-    "graphiteHeroLine3": ("หยุดมอง", "A CLOSER LOOK."),
+    "graphiteHeroLine3": ("หยุดมองตั้งแต่แรกเห็น", "CAPTIVATING AT FIRST SIGHT."),
     "graphiteHeroWork": ("ดูผลงาน", "Explore my work"),
     "graphiteSelectedWork": ("ผลงานคัดสรร", "Selected work"),
     "graphiteAboutTitle": ("รู้จักฟาน", "Meet Farn"),
