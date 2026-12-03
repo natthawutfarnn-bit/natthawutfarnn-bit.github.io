@@ -157,3 +157,43 @@ translate();updateScroll();
 const oldProject=new URL(location.href).searchParams.get('project');const legacyProject = oldProject && projects.find(project => project.id === oldProject);
 if (legacyProject) location.replace(`/${legacyProject.video ? 'videos' : 'work'}/${legacyProject.id}/`);
 else if (location.pathname === '/work/' && new URL(location.href).searchParams.get('type') === 'motion') location.replace('/videos/');
+
+
+// Mobile browsers can defer images past the visible area in a multi-column gallery.
+if (location.pathname === '/work/') {
+  const mobileGallery = matchMedia('(max-width: 980px), (pointer: coarse)');
+  const pendingCovers = new Set(document.querySelectorAll('.project-grid .work-image img[loading="lazy"]'));
+  let coverFrame = 0;
+
+  function loadNearbyCovers() {
+    coverFrame = 0;
+    if (!mobileGallery.matches) return;
+    const preloadDistance = 300;
+    const nearby = [];
+    for (const image of pendingCovers) {
+      if (image.complete && image.naturalWidth > 0) {
+        pendingCovers.delete(image);
+        continue;
+      }
+      const bounds = image.getBoundingClientRect();
+      if (bounds.height > 0 && bounds.bottom >= -preloadDistance && bounds.top <= innerHeight + preloadDistance) {
+        nearby.push(image);
+      }
+    }
+    for (const image of nearby) {
+      image.loading = 'eager';
+      pendingCovers.delete(image);
+    }
+  }
+
+  function scheduleCoverLoad() {
+    if (!coverFrame && pendingCovers.size && mobileGallery.matches) {
+      coverFrame = requestAnimationFrame(loadNearbyCovers);
+    }
+  }
+
+  addEventListener('scroll', scheduleCoverLoad, { passive: true });
+  addEventListener('resize', scheduleCoverLoad);
+  addEventListener('pageshow', scheduleCoverLoad);
+  scheduleCoverLoad();
+}
