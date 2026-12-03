@@ -494,12 +494,12 @@ body[data-page] .graphite-headline:lang(th) {
   width: fit-content;
   isolation: isolate;
   margin-top: .09em;
-  padding: .08em .22em;
+  padding: 0;
   color: var(--white);
 }
 
 .graphite-headline-accent::before {
-  content: "";
+  content: none;
   position: absolute;
   inset: 0;
   z-index: -1;
