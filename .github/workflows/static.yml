@@ -23,6 +23,7 @@ jobs:
             test -f "website-part-${number}.zip"
             unzip -oq "website-part-${number}.zip" -d _site
           done
+          unzip -oq course-brochures.zip -d _site
           test -f _site/index.html
           test -f _site/work/index.html
           test -f _site/videos/index.html
