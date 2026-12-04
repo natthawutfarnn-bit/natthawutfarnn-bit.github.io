@@ -904,8 +904,42 @@ body[data-page="work"] #work-grid .project-link:focus-visible,
 body[data-page="work"] .filter-button:focus-visible,
 body[data-page="home"] .home-work-gallery .project-link:focus-visible { outline-color: var(--accent); }
 
+/* Keep mobile artwork out of fragmented columns so Safari can paint each cover. */
+@media (max-width: 980px) {
+  body[data-page="home"] .home-work-gallery .featured-grid,
+  body[data-page="work"] #work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px 16px;
+  }
+
+  body[data-page="home"] .home-work-gallery .featured-grid > .work-card,
+  body[data-page="work"] #work-grid > .work-card {
+    display: block;
+    min-width: 0;
+    margin: 0;
+  }
+
+  body[data-page="home"] .home-work-gallery .work-image img,
+  body[data-page="work"] #work-grid .work-image img {
+    contain: none;
+  }
+}
+
+@media (max-width: 700px) {
+  body[data-page="home"] .home-work-gallery .featured-grid,
+  body[data-page="work"] #work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+}
+
 @media (max-width: 359px) {
-  body[data-page="home"] .home-work-gallery .featured-grid { column-count: 1; }
+  body[data-page="home"] .home-work-gallery .featured-grid,
+  body[data-page="work"] #work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

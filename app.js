@@ -158,42 +158,25 @@ const oldProject=new URL(location.href).searchParams.get('project');const legacy
 if (legacyProject) location.replace(`/${legacyProject.video ? 'videos' : 'work'}/${legacyProject.id}/`);
 else if (location.pathname === '/work/' && new URL(location.href).searchParams.get('type') === 'motion') location.replace('/videos/');
 
+// Request nearby covers on both mobile galleries before they enter the viewport.
+const mobileGallery = matchMedia('(max-width: 980px)');
+if ('IntersectionObserver' in window && document.querySelector('.home-work-gallery, #work-grid')) {
+  const coverObserver = new IntersectionObserver(entries => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting || !mobileGallery.matches) continue;
+      target.loading = 'eager';
+      coverObserver.unobserve(target);
+    }
+  }, { rootMargin: '300px 0px' });
 
-// Mobile browsers can defer images past the visible area in a multi-column gallery.
-if (location.pathname === '/work/') {
-  const mobileGallery = matchMedia('(max-width: 980px), (pointer: coarse)');
-  const pendingCovers = new Set(document.querySelectorAll('.project-grid .work-image img[loading="lazy"]'));
-  let coverFrame = 0;
-
-  function loadNearbyCovers() {
-    coverFrame = 0;
+  function observeMobileCovers() {
+    coverObserver.disconnect();
     if (!mobileGallery.matches) return;
-    const preloadDistance = 300;
-    const nearby = [];
-    for (const image of pendingCovers) {
-      if (image.complete && image.naturalWidth > 0) {
-        pendingCovers.delete(image);
-        continue;
-      }
-      const bounds = image.getBoundingClientRect();
-      if (bounds.height > 0 && bounds.bottom >= -preloadDistance && bounds.top <= innerHeight + preloadDistance) {
-        nearby.push(image);
-      }
-    }
-    for (const image of nearby) {
-      image.loading = 'eager';
-      pendingCovers.delete(image);
-    }
+    document.querySelectorAll(
+      '.home-work-gallery .work-image img[loading="lazy"], #work-grid .work-image img[loading="lazy"]'
+    ).forEach(image => coverObserver.observe(image));
   }
 
-  function scheduleCoverLoad() {
-    if (!coverFrame && pendingCovers.size && mobileGallery.matches) {
-      coverFrame = requestAnimationFrame(loadNearbyCovers);
-    }
-  }
-
-  addEventListener('scroll', scheduleCoverLoad, { passive: true });
-  addEventListener('resize', scheduleCoverLoad);
-  addEventListener('pageshow', scheduleCoverLoad);
-  scheduleCoverLoad();
+  mobileGallery.addEventListener('change', observeMobileCovers);
+  observeMobileCovers();
 }
