@@ -1,4 +1,4 @@
-import { projects } from '/projects.js?v=11';
+import { projects } from '/projects.js?v=brochures-20261204';
 import { dictionary } from '/i18n.js';
 import { clientCopy } from '/client-copy.js?v=11';
 

@@ -1,5 +1,137 @@
 export const projects = [
   {
+    "id": "coaching-across-generations",
+    "title": "Coaching Across Generations and Working Styles",
+    "category": "editorial",
+    "image": "coaching-across-generations",
+    "year": "2026",
+    "stage": "#dbe4eb",
+    "width": 1650,
+    "height": 2325,
+    "subtitle": {
+      "th": "โบรชัวร์หลักสูตร · การโค้ชคนต่างวัยและต่างสไตล์ให้ทำงานร่วมกัน",
+      "en": "Course brochure"
+    },
+    "description": {
+      "th": "โบรชัวร์หลักสูตรการโค้ชเพื่อสร้างความเข้าใจและการทำงานร่วมกันในทีมต่างวัย",
+      "en": "Course brochure on coaching teams across generations and working styles."
+    },
+    "focus": {
+      "th": "การออกแบบปก · การจัดวางหน้าเนื้อหา",
+      "en": "Cover design · Editorial layout"
+    },
+    "gallery": [
+      {
+        "image": "coaching-across-generations-page-02",
+        "width": 1650,
+        "height": 2325,
+        "alt": "Coaching Across Generations and Working Styles · 2"
+      },
+      {
+        "image": "coaching-across-generations-page-03",
+        "width": 1650,
+        "height": 2325,
+        "alt": "Coaching Across Generations and Working Styles · 3"
+      },
+      {
+        "image": "coaching-across-generations-page-04",
+        "width": 1650,
+        "height": 2325,
+        "alt": "Coaching Across Generations and Working Styles · 4"
+      },
+      {
+        "image": "coaching-across-generations-page-05",
+        "width": 1650,
+        "height": 2325,
+        "alt": "Coaching Across Generations and Working Styles · 5"
+      }
+    ]
+  },
+  {
+    "id": "lego-bricks-coaching",
+    "title": "LEGO Bricks Coaching and Potential Development",
+    "category": "editorial",
+    "image": "lego-bricks-coaching",
+    "year": "2026",
+    "stage": "#e5dcf0",
+    "width": 1650,
+    "height": 2325,
+    "subtitle": {
+      "th": "โบรชัวร์หลักสูตร · โค้ชและปลดล็อกศักยภาพด้วยเลโก้",
+      "en": "Course brochure"
+    },
+    "description": {
+      "th": "โบรชัวร์หลักสูตรการใช้เลโก้เป็นเครื่องมือในการโค้ชและพัฒนาศักยภาพ",
+      "en": "Course brochure on using LEGO bricks as a tool for coaching and potential development."
+    },
+    "focus": {
+      "th": "การออกแบบปก · การจัดวางหน้าเนื้อหา",
+      "en": "Cover design · Editorial layout"
+    },
+    "gallery": [
+      {
+        "image": "lego-bricks-coaching-page-02",
+        "width": 1650,
+        "height": 2325,
+        "alt": "LEGO Bricks Coaching and Potential Development · 2"
+      },
+      {
+        "image": "lego-bricks-coaching-page-03",
+        "width": 1650,
+        "height": 2325,
+        "alt": "LEGO Bricks Coaching and Potential Development · 3"
+      }
+    ]
+  },
+  {
+    "id": "life-design-coaching",
+    "title": "Life Design Coaching",
+    "category": "editorial",
+    "image": "life-design-coaching",
+    "year": "2026",
+    "stage": "#dce5eb",
+    "width": 1650,
+    "height": 2325,
+    "subtitle": {
+      "th": "โบรชัวร์หลักสูตร · โค้ชเพื่อออกแบบชีวิต",
+      "en": "Course brochure"
+    },
+    "description": {
+      "th": "โบรชัวร์หลักสูตรการสำรวจคุณค่าและออกแบบทิศทางชีวิตผ่านการโค้ช",
+      "en": "Course brochure on exploring personal values and designing a direction for life through coaching."
+    },
+    "focus": {
+      "th": "การออกแบบปก · การจัดวางหน้าเนื้อหา",
+      "en": "Cover design · Editorial layout"
+    },
+    "gallery": [
+      {
+        "image": "life-design-coaching-page-02",
+        "width": 1650,
+        "height": 2325,
+        "alt": "Life Design Coaching · 2"
+      },
+      {
+        "image": "life-design-coaching-page-03",
+        "width": 1650,
+        "height": 2325,
+        "alt": "Life Design Coaching · 3"
+      },
+      {
+        "image": "life-design-coaching-page-04",
+        "width": 1650,
+        "height": 2325,
+        "alt": "Life Design Coaching · 4"
+      },
+      {
+        "image": "life-design-coaching-page-05",
+        "width": 1650,
+        "height": 2325,
+        "alt": "Life Design Coaching · 5"
+      }
+    ]
+  },
+  {
     "id": "minimal-design-collection",
     "title": "Minimal Design Studies",
     "category": "concept",
