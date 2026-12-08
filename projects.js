@@ -1067,25 +1067,73 @@ export const projects = [
   {
     "id": "sales-manager-coaching",
     "title": "Coaching for Sales Managers",
-    "image": "portfolio-sales-manager-coaching",
-    "category": "cover",
+    "image": "sales-manager-coaching-one-day",
+    "category": "editorial",
     "year": "2026",
     "stage": "#c4bccb",
-    "width": 2490,
-    "height": 3508,
+    "width": 1650,
+    "height": 2325,
     "subtitle": {
-      "th": "หน้าปกและโปสเตอร์ · Coaching for Sales Managers",
-      "en": "Cover & poster design"
+      "th": "โบรชัวร์หลักสูตร · พัฒนาทักษะการโค้ชสำหรับผู้บริหารทีมขาย",
+      "en": "Course brochure · Coaching Skills for Sales Manager"
     },
     "description": {
-      "th": "งานออกแบบหน้าปกและสื่อประชาสัมพันธ์หลักสูตร Coaching for Sales Managers จัดลำดับหัวข้อ ภาพประกอบ และข้อมูลสำคัญให้สื่อสารร่วมกันในชิ้นงาน",
-      "en": "A course cover and promotional design for Coaching for Sales Managers. The composition brings together the headline, imagery, and essential information in a clear visual hierarchy."
+      "th": "งานออกแบบโบรชัวร์หลักสูตร Coaching Skills for Sales Manager สำหรับเวิร์กชอป 1 วัน พร้อมฉบับหลักสูตร 2 วันที่ออกแบบไว้ก่อนหน้า",
+      "en": "Brochure design for the one-day Coaching Skills for Sales Manager workshop, alongside the earlier two-day edition."
     },
     "focus": {
       "th": "ลำดับข้อมูล · ตัวอักษร · สมดุลของภาพและพื้นที่ว่าง",
       "en": "Information hierarchy · Typography · Image and space balance"
     },
     "gallery": [
+      {
+        "image": "sales-manager-coaching-one-day-page-02",
+        "width": 1650,
+        "height": 2325,
+        "group": "editorial"
+      },
+      {
+        "image": "sales-manager-coaching-one-day-page-03",
+        "width": 1650,
+        "height": 2325,
+        "group": "editorial"
+      },
+      {
+        "image": "sales-manager-coaching-one-day-page-04",
+        "width": 1650,
+        "height": 2325,
+        "group": "editorial"
+      },
+      {
+        "image": "sales-manager-coaching-one-day-page-05",
+        "width": 1650,
+        "height": 2325,
+        "group": "editorial"
+      },
+      {
+        "image": "sales-manager-coaching-one-day-page-06",
+        "width": 1650,
+        "height": 2325,
+        "group": "editorial"
+      },
+      {
+        "image": "sales-manager-coaching-one-day-page-07",
+        "width": 1650,
+        "height": 2325,
+        "group": "editorial"
+      },
+      {
+        "image": "sales-manager-coaching-one-day-page-08",
+        "width": 1650,
+        "height": 2325,
+        "group": "editorial"
+      },
+      {
+        "image": "sales-manager-coaching-one-day-page-09",
+        "width": 1650,
+        "height": 2325,
+        "group": "editorial"
+      },
       {
         "image": "sales-manager-coaching-expanded-1",
         "width": 1228,
@@ -1140,6 +1188,10 @@ export const projects = [
         "height": 1730,
         "group": "pages"
       }
+    ],
+    "categories": [
+      "editorial",
+      "cover"
     ]
   },
   {
