@@ -3342,7 +3342,7 @@ export const projects = [
   {
     "id": "proverb-cards",
     "title": "Metaphor Coaching with Thai Proverb Cards",
-    "image": "proverb-cards",
+    "image": "proverb-cards-v2",
     "year": "2026",
     "category": "editorial",
     "categories": [
@@ -3350,8 +3350,8 @@ export const projects = [
       "social"
     ],
     "stage": "#deddd1",
-    "width": 1330,
-    "height": 1950,
+    "width": 1356,
+    "height": 1975,
     "subtitle": {
       "th": "หน้าปกและเอกสารประกอบหลักสูตร",
       "en": "Course cover and brochure"
@@ -3366,33 +3366,33 @@ export const projects = [
     },
     "gallery": [
       {
-        "image": "proverb-cards-gallery-1",
-        "width": 1180,
-        "height": 1730,
+        "image": "proverb-cards-v2-page-02",
+        "width": 1400,
+        "height": 1972,
         "group": "editorial"
       },
       {
-        "image": "proverb-cards-gallery-2",
-        "width": 1180,
-        "height": 1730,
+        "image": "proverb-cards-v2-page-03",
+        "width": 1400,
+        "height": 1972,
         "group": "editorial"
       },
       {
-        "image": "proverb-cards-gallery-3",
-        "width": 1180,
-        "height": 1730,
+        "image": "proverb-cards-v2-page-04",
+        "width": 1400,
+        "height": 1972,
         "group": "editorial"
       },
       {
-        "image": "proverb-cards-gallery-4",
-        "width": 1180,
-        "height": 1730,
+        "image": "proverb-cards-v2-page-05",
+        "width": 1400,
+        "height": 1972,
         "group": "editorial"
       },
       {
-        "image": "proverb-cards-gallery-5",
-        "width": 1180,
-        "height": 1730,
+        "image": "proverb-cards-v2-page-06",
+        "width": 1400,
+        "height": 1972,
         "group": "editorial"
       },
       {
